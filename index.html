@@ -480,25 +480,44 @@
             color: #7c2d12;
         }
 
-        /* Panel lateral al abrir uno de los 5 regalos */
+        /* Panel lateral tipo cartita romántica al abrir uno de los 5 regalos */
         .gift-card-panel {
             position: fixed;
-            right: max(22px, env(safe-area-inset-right));
+            right: max(28px, env(safe-area-inset-right));
             top: 50%;
             transform: translateY(-50%) translateX(48px) scale(0.95);
             z-index: 35;
-            width: min(370px, 42vw);
-            background: linear-gradient(155deg, #fffaf0 0%, #f8e8ce 100%);
+            width: min(410px, 44vw);
+            max-height: 78dvh;
+            overflow-y: auto;
+            background: linear-gradient(155deg, #fffbf2 0%, #f7e6c9 100%);
             border: 2px solid #d4a33b;
-            border-radius: 22px;
-            padding: 24px 24px 20px;
+            border-radius: 24px;
+            padding: 26px 26px 22px;
             box-shadow:
-                0 24px 60px rgba(0, 0, 0, 0.56),
-                inset 0 0 0 5px rgba(155, 27, 48, 0.08);
+                0 26px 64px rgba(0, 0, 0, 0.6),
+                inset 0 0 0 6px rgba(155, 27, 48, 0.08);
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
             transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s ease;
+        }
+
+        .gift-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .gift-letter-tag {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #9b1b30;
         }
 
         .gift-card-panel.open {
@@ -614,8 +633,8 @@
 
         .book-card {
             position: relative;
-            width: min(290px, 44vw);
-            height: min(400px, 66dvh);
+            width: min(335px, 45vw);
+            height: min(445px, 72dvh);
             transform-style: preserve-3d;
             transform: translateX(0) scale(0.84);
             transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1067,14 +1086,17 @@
     <!-- Tooltip al pasar el puntero sobre un objeto -->
     <div id="hoverTooltip">Objeto navideño</div>
 
-    <!-- Panel de tarjeta romántica al abrir uno de los 5 regalos -->
+    <!-- Panel de cartita romántica al abrir uno de los 5 regalos -->
     <aside id="giftCardPanel" class="gift-card-panel" aria-live="polite">
-        <div id="giftToyBadge" class="gift-badge">Sorpresa Especial</div>
+        <div class="gift-card-header">
+            <div id="giftToyBadge" class="gift-badge">Sorpresa Especial</div>
+            <span class="gift-letter-tag">Cartita del regalo</span>
+        </div>
         <h2 id="giftCardTitle" class="card-romantic-title">Título</h2>
         <p id="giftCardBody" class="card-romantic-body">Mensaje</p>
         <div class="card-signature">
             <span>Con todo mi amor</span>
-            <span>Feliz Navidad</span>
+            <span>Feliz Navidad, mi vida</span>
         </div>
     </aside>
 
@@ -1258,7 +1280,7 @@
                 lidColor: 0xd32f2f,
                 ribbonColor: 0xf4d06f,
                 title: 'Un Abrazo en Peluche',
-                message: 'Esta Navidad te regalo este osito cargado de todo mi cariño. Quiero que cada vez que lo imagines sepas que te estoy abrazando fuerte. Eres la mejor persona del mundo y mi lugar seguro favorito.'
+                message: 'Esta Navidad te regalo este osito cargado de todo mi cariño y de cada abrazo que muero por darte. Quiero que, cada vez que lo mires, sientas lo mucho que te pienso y lo importante que eres para mí. Eres la mejor persona del mundo, mi calma bonita y mi lugar seguro favorito.'
             },
             {
                 id: 'gift_2',
@@ -1273,7 +1295,7 @@
                 lidColor: 0x1e88e5,
                 ribbonColor: 0xe2e8f0,
                 title: 'El Expreso de Nuestro Amor',
-                message: 'Como este trencito navideño, deseo que nuestro viaje juntos sea largo, alegre y lleno de aventuras inolvidables. Quiero recorrer cada etapa de la vida tomado de tu mano. ¡Feliz Navidad, mi amor!'
+                message: 'Como este trencito navideño, deseo que nuestro camino juntos sea largo, lleno de risas, sueños compartidos y momentos que jamás olvidemos. Me ilusiona demasiado todo lo que viene para nosotros y quiero recorrer cada etapa de la vida tomado de tu mano. ¡Feliz Navidad, mi amor!'
             },
             {
                 id: 'gift_3',
@@ -1288,7 +1310,7 @@
                 lidColor: 0x8e24aa,
                 ribbonColor: 0xf8bbd0,
                 title: 'Todo Mi Corazón Es Tuyo',
-                message: 'Dentro de esta cajita está mi corazón entero latiendo por ti. Desde que estás en mi vida, cada día brilla más que las luces del árbol. Te deseo lo más hermoso del universo hoy y siempre.'
+                message: 'Dentro de esta cajita está mi corazón entero latiendo por ti. Desde que llegaste a mi vida, cada día brilla más que las luces de este árbol y todo tiene un sentido más bonito. Eres el amor de mi vida y te deseo lo más hermoso del universo hoy y siempre.'
             },
             {
                 id: 'gift_4',
@@ -1303,7 +1325,7 @@
                 lidColor: 0x14b8a6,
                 ribbonColor: 0xfef08a,
                 title: 'Mi Promesa de Navidad',
-                message: 'Gracias por ser tan dulce, única y maravillosa. Esta Navidad le pido a la vida que nos siga regalando salud, risas y mil razones para estar juntos hoy, el próximo año y siempre.'
+                message: 'Este pequeño anillo guarda una promesa sincera: cuidarte, respetarte, escucharte y elegirte cada día con la misma ilusión. Gracias por ser tan dulce, auténtica y maravillosa. Le pido a la vida que nos regale salud, alegría y mil razones para estar juntos siempre.'
             },
             {
                 id: 'gift_5',
@@ -1318,7 +1340,7 @@
                 lidColor: 0xea580c,
                 ribbonColor: 0xfff3c4,
                 title: 'Nuestro Pequeño Mundo',
-                message: 'Si pudiera guardar un momento perfecto dentro de esta bola de nieve, sería viéndote sonreír esta noche. Eres el regalo más bonito que la vida me ha dado. ¡Te amo con toda el alma!'
+                message: 'Si pudiera congelar un instante perfecto dentro de esta bola de nieve mágica, sería viéndote sonreír esta noche y sintiendo tu paz cerca de mí. Sin darte cuenta te volviste el regalo más bonito que la vida me ha dado. ¡Te amo con toda el alma, mi vida!'
             }
         ];
 
@@ -1371,7 +1393,7 @@
                 coverColor: 0x9b1b30,
                 numeral: 'I',
                 title: 'Mi Estrella Más Brillante',
-                message: 'Ni la estrella en la punta de este árbol brilla tanto como tus ojos cuando sonríes. En esta Navidad te deseo lo mejor del mundo porque te mereces toda la felicidad que existe.'
+                message: 'Ni la estrella en la punta de este árbol brilla tanto como tus ojos cuando sonríes. Tienes una luz tan bonita que transforma cualquier día gris en un recuerdo inolvidable. En esta Navidad te deseo toda la felicidad del mundo, porque un corazón tan hermoso como el tuyo merece solo cosas maravillosas.'
             },
             {
                 id: 'card_2',
@@ -1382,7 +1404,7 @@
                 coverColor: 0x1b5e20,
                 numeral: 'II',
                 title: 'Mi Regalo Eres Tú',
-                message: 'No necesito nada debajo del árbol, porque desde que llegaste a mi vida ya tengo el regalo más preciado de todos. Gracias por ser tan increíble conmigo. ¡Feliz Navidad, princesa!'
+                message: 'No necesito absolutamente nada debajo del árbol, porque desde que llegaste a mi vida ya tengo el regalo más preciado que podría pedir. Gracias por tu ternura, por escucharme, por hacerme reír y por ser tan increíble conmigo cada día. ¡Feliz Navidad, mi amor!'
             },
             {
                 id: 'card_3',
@@ -1393,7 +1415,7 @@
                 coverColor: 0x6a1b9a,
                 numeral: 'III',
                 title: 'Siempre en Mi Corazón',
-                message: 'Cada instante contigo se vuelve un recuerdo que guardo como un tesoro. Deseo que el próximo año nos regale abrazos interminables, metas cumplidas y un amor aún más fuerte.'
+                message: 'Cada instante contigo se convierte en un tesoro que guardo en lo más bonito de mi memoria. Me encanta la forma en que iluminas mi mundo sin siquiera intentarlo. Deseo que el próximo año nos regale abrazos interminables, sueños cumplidos y un amor cada día más fuerte.'
             },
             {
                 id: 'card_4',
@@ -1404,7 +1426,7 @@
                 coverColor: 0x0d47a1,
                 numeral: 'IV',
                 title: 'Magia en Cada Día',
-                message: 'Haces que los días comunes se sientan mágicos. Eres el amor de mi vida, mi cómplice y mi alegría diaria. Que esta Navidad te abrace con mucho amor y bendiciones.'
+                message: 'Contigo hasta los días más sencillos se sienten mágicos y llenos de vida. Eres el amor de mi vida, mi cómplice favorita, la dueña de mis sonrisas y el pensamiento más lindo que tengo al despertar. Que esta Navidad te abrace con mucha paz, amor y bendiciones.'
             },
             {
                 id: 'card_5',
@@ -1415,7 +1437,7 @@
                 coverColor: 0xb71c1c,
                 numeral: 'V',
                 title: 'Calor de Hogar',
-                message: 'Así como esta chimenea calienta la sala, tu amor calienta mi alma todos los días. Quiero seguir construyendo una historia hermosa a tu lado, hoy y todas las Navidades que vengan.'
+                message: 'Así como esta chimenea llena de calidez toda la sala, tu presencia llena de paz y amor mi corazón todos los días. A tu lado me siento en casa, tranquilo y feliz. Quiero seguir escribiendo una historia preciosa contigo, hoy y en todas las Navidades que nos esperan.'
             },
             {
                 id: 'card_6',
@@ -1426,7 +1448,7 @@
                 coverColor: 0x2e7d32,
                 numeral: 'VI',
                 title: 'Por Un Futuro Juntos',
-                message: 'Brindo por tus risas, por nuestra historia y por todo lo maravilloso que aún nos espera juntos. Eres la mejor persona del mundo y te amo muchísimo. ¡Feliz Navidad, mi vida!'
+                message: 'Hoy brindo por tus risas, por tus ojitos lindos, por lo bien que nos hacemos y por todo lo hermoso que todavía nos falta vivir juntos. No imaginas cuánto te admiro y lo feliz que me hace quererte así. Eres la mejor persona del mundo y te amo muchísimo. ¡Feliz Navidad, mi vida!'
             }
         ];
 
@@ -3369,10 +3391,10 @@
                 entry.state.openProgress = 0.001;
                 entry.state.toyGroup.visible = true;
 
-                // Acercamiento dejando el regalo ligeramente a la izquierda en horizontal para leer la tarjeta al lado
-                const sideOffset = window.innerWidth > 768 ? 0.45 : 0;
-                camState.targetPos.set(wp.x + sideOffset, wp.y + 1.35, wp.z + 2.45);
-                camState.targetLook.set(wp.x + sideOffset * 0.4, wp.y + 0.65, wp.z);
+                // Acercamiento dejando el regalo y su juguete 3D a la izquierda para leer la cartita cómodamente al lado
+                const sideOffset = window.innerWidth > 768 ? 0.68 : 0;
+                camState.targetPos.set(wp.x + sideOffset, wp.y + 1.38, wp.z + 2.55);
+                camState.targetLook.set(wp.x + sideOffset * 0.45, wp.y + 0.65, wp.z);
 
                 giftToyBadge.textContent = entry.data.toyBadge;
                 giftCardTitle.textContent = entry.data.title;
